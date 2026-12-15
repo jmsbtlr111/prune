@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="twitter:dnt" content="on" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>X for Websites</title>
+    <style>
+      body {
+        margin: 0;
+      }
+      #widget {
+        min-width: 220px;
+      }
+      iframe {
+        margin: 0 auto !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="widget"></div>
+    <script>
+      // No Prune session or cache is available here. Use only X's public factory
+      // methods. The embedded frame contents are cross-origin and never inspected.
+      if (location.hostname === 'localhost' && parent !== window) {
+        const origin = `http://127.0.0.1:${location.port}`
+        const notify = (status) => parent.postMessage({ type: 'prune:widget', status }, origin)
+        const failed = () => notify('unavailable')
+        const params = new URLSearchParams(location.hash.slice(1))
+        const post = params.get('post')
+        const username = params.get('profile')
+        if (post ? /^\d{1,20}$/.test(post) : username && /^\w{1,15}$/.test(username)) {
+          const script = document.createElement('script')
+          script.src = 'https://platform.x.com/widgets.js'
+          script.onerror = failed
+          script.onload = () => {
+            if (!window.twttr?.ready) return failed()
+            window.twttr.ready(async ({ widgets }) => {
+              const root = document.querySelector('#widget')
+              try {
+                const element = post
+                  ? await widgets.createTweet(post, root, {
+                      dnt: true,
+                      conversation: 'none',
+                      align: 'center',
+                    })
+                  : await widgets.createTimeline({ sourceType: 'profile', screenName: username }, root, {
+                      dnt: true,
+                      height: Math.max(280, innerHeight),
+                    })
+                if (!element || !root.contains(element)) return failed()
+                notify('inserted')
+              } catch {
+                failed()
+              }
+            })
+          }
+          document.head.append(script)
+        } else failed()
+      }
+    </script>
+  </body>
+</html>

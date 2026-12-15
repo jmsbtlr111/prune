@@ -1,0 +1,248 @@
+/* The action row stays under the account details on wide screens, and
+   follows the widget in reading order on smaller screens. */
+dialog:has(.reviewBody) {
+  width: min(962px, 95vw);
+}
+.reviewBody progress {
+  margin: 0 0 19px;
+}
+.reviewSplit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  grid-template-rows: 1fr auto;
+  column-gap: 26px;
+}
+.reviewInfo .profile {
+  margin-top: 6px;
+}
+.reviewInfo a {
+  font-size: 13px;
+}
+.reviewInfo .detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 28px;
+}
+.reviewInfo .detail b {
+  font-size: 15px;
+}
+.reviewActions footer {
+  margin-top: 14px;
+}
+.reviewActions .fine {
+  overflow-wrap: anywhere;
+}
+.reviewPreview {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  display: flex;
+  flex-direction: column;
+  padding: 14px;
+  background: #f7f9fd;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  min-width: 0;
+}
+.previewHeader,
+.previewTabs,
+.sampleAuthor {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.previewHeader {
+  min-height: 32px;
+  font-size: 13px;
+}
+.previewHeader a {
+  gap: 5px;
+  white-space: nowrap;
+}
+.previewTabs {
+  gap: 2px;
+  background: #e9eef6;
+  border-radius: 8px;
+  padding: 3px;
+}
+.previewTabs button {
+  font-size: 12px;
+  padding: 5px 9px;
+  border-radius: 6px;
+  color: #53617a;
+}
+.previewTabs button[aria-pressed='true'] {
+  background: white;
+  color: var(--blue);
+  box-shadow: 0 1px 2px #27365117;
+}
+.widgetSlot,
+.samplePreview article {
+  position: relative;
+  display: grid;
+  background: white;
+  border-radius: 10px;
+  margin: 12px 0;
+  overflow: hidden;
+}
+.widgetSlot {
+  flex: 1;
+  min-height: clamp(300px, 46dvh, 430px);
+}
+.widgetSlot iframe {
+  border: 0;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.widgetSlot iframe.loading {
+  opacity: 0;
+  pointer-events: none;
+}
+.previewState {
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.previewState b {
+  color: #26344d;
+  font-size: 15px;
+}
+.previewState span {
+  max-width: 275px;
+}
+.previewState > svg {
+  width: 24px;
+  height: 24px;
+}
+.spinner {
+  animation: spin 1s linear infinite;
+  color: var(--blue);
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+}
+.reviewPreview > small,
+.samplePreview > small {
+  font-size: 12px;
+}
+.samplePreview {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+.samplePreview article {
+  padding: 20px;
+  border: 1px solid var(--line);
+  margin-bottom: auto;
+}
+.samplePreview article p {
+  color: #26344d;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.samplePreview > small {
+  margin-top: 14px;
+}
+@media (min-width: 821px) and (max-width: 940px) {
+  .reviewSplit {
+    column-gap: 18px;
+  }
+  .reviewActions .button {
+    padding: 0 9px;
+    gap: 5px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 820px) {
+  dialog:has(.reviewBody) {
+    width: min(540px, 96vw);
+  }
+  .reviewSplit {
+    display: flex;
+    flex-direction: column;
+  }
+  .reviewInfo .detail {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin: 14px 0;
+    padding: 10px 0;
+  }
+  .reviewInfo .detail b {
+    font-size: 13px;
+  }
+  .reviewPreview {
+    margin-top: 10px;
+    padding: 10px;
+  }
+  .widgetSlot {
+    min-height: clamp(280px, 40dvh, 355px);
+  }
+  .reviewActions {
+    position: sticky;
+    bottom: 0;
+    background: white;
+    z-index: 1;
+    padding-bottom: 10px;
+  }
+  .reviewActions .fine {
+    margin-top: 0;
+    padding-top: 12px;
+  }
+  .reviewActions footer {
+    margin-top: 10px;
+  }
+  dialog:has(.reviewBody) section {
+    padding-bottom: 6px;
+  }
+}
+@media (max-width: 420px) {
+  .previewHeader {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .previewTabs button {
+    font-size: 11px;
+    padding: 4px 6px;
+  }
+  .previewHeader > svg {
+    display: none;
+  }
+  .reviewInfo .detail small {
+    font-size: 11px;
+  }
+  .reviewActions footer {
+    gap: 5px;
+  }
+  .reviewActions .button {
+    font-size: 12px;
+    padding-inline: 7px;
+  }
+}
+@media (max-width: 350px) {
+  .reviewInfo .detail {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .previewHeader {
+    flex-wrap: wrap;
+  }
+  .previewHeader a svg {
+    display: none;
+  }
+  .reviewActions footer svg {
+    display: none;
+  }
+}
